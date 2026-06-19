@@ -1,4 +1,4 @@
-## Day 17 — Data Pipeline Engineering lab.
+## Day 17 - Data Pipeline Engineering lab.
 ## Two paths: lite (default, no Docker) and dbt (Python <=3.13).
 
 VENV := .venv
@@ -14,7 +14,7 @@ help: ## Show this help
 setup: ## [lite] Create venv + install the graded-core deps
 	python3 -m venv $(VENV) && $(PIP) -q install -r requirements.txt
 
-verify: ## [lite] End-to-end smoke test — expect "ALL PASS" (14 checks)
+verify: ## [lite] End-to-end smoke test - expect "ALL PASS" (16 checks)
 	@DISABLE_PANDERA_IMPORT_WARNING=True $(PY) verify.py
 
 run: ## [lite] Medallion pipeline: dedup + quarantine + Gold
@@ -26,7 +26,10 @@ flywheel: ## [lite] Agent traces -> Bronze -> eval/DPO datasets + point-in-time 
 kg: ## [lite] Bonus: build a knowledge graph from the docs and query it
 	@$(PY) kg_demo.py
 
-test: ## [lite] Run pytest (16 tests)
+dashboard: ## [lite] Build the static dashboard at dashboard/index.html
+	@$(PY) dashboard/build_dashboard.py
+
+test: ## [lite] Run pytest (18 tests)
 	@DISABLE_PANDERA_IMPORT_WARNING=True $(PY) -m pytest -q
 
 dbt: ## [dbt] Build + test the dbt-duckdb project (needs Python 3.10-3.13)
@@ -39,4 +42,4 @@ clean: ## Wipe venv, warehouse, derived datasets, quarantine
 	rm -rf $(VENV) warehouse.duckdb quarantine.csv datasets \
 	       **/__pycache__ .pytest_cache
 
-.PHONY: help setup verify run flywheel kg test dbt docker-up clean
+.PHONY: help setup verify run flywheel kg dashboard test dbt docker-up clean

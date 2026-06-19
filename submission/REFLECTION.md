@@ -20,3 +20,23 @@ Answer briefly, in your own words. This is graded on reasoning, not length.
    one where the graph is overkill.
 
 _Write your answers below._
+
+1. The quietest failure would be trace flattening into Bronze. If parent/child
+spans or `gen_ai.*` fields are dropped, the pipeline still runs but summaries,
+cost, outcomes, and dataset curation become wrong. I would detect it with span
+count checks per trace, required-column checks, and alerts when error/success
+rates shift unexpectedly.
+
+2. If decontamination is skipped, the model trains on prompts that are also in
+the eval set. It can memorize the benchmark instead of improving general
+behavior. Metrics would look too good on eval while performance on new prompts
+or paraphrases stays weak.
+
+3. In an ecommerce system, `lifetime_spend` is dangerous without point-in-time
+joining. When predicting whether a user will buy today, using spend calculated
+after that day leaks future purchases into training.
+
+4. The graph answers "Where does a widget ship from?" well because it connects
+`widget -> accessory -> Hanoi` across separate facts. Vector retrieval is enough
+for a simple one-hop question like "What is the gadget warranty?", where one
+chunk already contains the answer.
